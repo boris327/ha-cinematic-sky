@@ -1,17 +1,24 @@
-# Cinematic Sky · 0.2.0
+# Cinematic Sky · 0.3.0
 
-## הגדרה דרך מכשירים ושירותים
+Animated skies for Home Assistant. One HACS integration includes both the location settings and the dashboard card.
 
-1. הורידו את המאגר דרך Code → Download ZIP וחלצו אותו. העתיקו את כל תיקיית ‎`custom_components/cinematic_sky` אל ‎`/config/custom_components/cinematic_sky`. ודאו שקובץ manifest.json נמצא ישירות בתיקייה הזו.
-2. העתיקו את ‎`dist/ha-cinematic-sky.js` אל ‎`/config/www/ha-cinematic-sky.js`. בהגדרות לוחות הבקרה הוסיפו משאב מסוג JavaScript Module בכתובת ‎`/local/ha-cinematic-sky.js?v=2`. אם המשאב כבר קיים עדכנו את כתובתו במקום להוסיף כפילות.
-3. הפעילו מחדש את Home Assistant ורעננו את הדפדפן. פתחו הגדרות ← מכשירים ושירותים ← הוספת אינטגרציה ← Cinematic Sky.
-4. חפשו כתובת ובחרו תוצאה או הזיזו את הסמן במפה. המיקום ההתחלתי מועתק ממיקום הבית. שינוי מיקום הבית בעתיד אינו מזיז את הסמן אוטומטית. לשינוי המיקום, ההנפשות או הברקים פתחו את הגדרות האינטגרציה.
-5. הוסיפו כרטיס ידני אחד ללשונית. אם כבר יש כרטיס ישן החליפו את הגדרות הישויות שלו בדוגמה הבאה. בדקו את שם החיישן בכלי המפתחים אם קיים חיישן בשם זהה.
+## התקנה דרך HACS
+
+1. בחרו Add from a GitHub link והדביקו את ‎`https://github.com/boris327/ha-cinematic-sky`. בחרו **Integration** ולחצו Add.
+2. פתחו את Cinematic Sky ובחרו Download. אם מופיעה בחירת גרסה בחרו main. הפעילו מחדש את Home Assistant.
+3. בהגדרות ← מכשירים ושירותים ← הוספת אינטגרציה חפשו Cinematic Sky. בחרו נקודה במפה או חפשו כתובת ושמרו. ברירת המחדל היא מיקום הבית בזמן ההגדרה. אפשר לשנות מיקום, הנפשות וברקים בהמשך דרך הגדרות האינטגרציה.
+4. רעננו את הדפדפן. בלשונית הרצויה הוסיפו את Cinematic Sky דרך בורר הכרטיסים או הוסיפו כרטיס ידני עם הקוד הבא. השתמשו בכרטיס אחד בלבד בכל לשונית.
 
 ```yaml
 type: custom:ha-cinematic-sky
 sky_entity: sensor.cinematic_sky
 ```
+
+האינטגרציה טוענת את הכרטיס אוטומטית. אין צורך בהתקנת Dashboard נפרדת או ברישום משאב. אם שם החיישן שונה בדקו את מזהה הישות בכלי המפתחים ועדכנו את הכרטיס.
+
+**שדרוג מהתקנה ידנית** — אם רשמתם בעבר משאב שמתחיל ב־‎`/local/ha-cinematic-sky.js`, הסירו את הרישום הישן בלבד כדי למנוע טעינה של גרסה קודמת. אם האינטגרציה כבר מוגדרת אין צורך להוסיף אותה שוב. בצעו רענון מלא לאחר ההפעלה מחדש.
+
+**חלופה ידנית** — העתיקו את כל ‎`custom_components/cinematic_sky` אל ‎`/config/custom_components/cinematic_sky` כולל www, הפעילו מחדש והמשיכו משלב 3.
 
 המיקום משותף לכל הכרטיסים שמחוברים לחיישן. הגדרת lightning בכרטיס גוברת על המתג באינטגרציה. הגדרת הפחתת התנועה במכשיר גוברת על מתג ההנפשות.
 
@@ -53,4 +60,5 @@ Priority is condition_phase, condition, then phase (sunrise, day, sunset or nigh
 The card attaches to the dashboard view DOM. Custom layouts and frontend updates may affect compatibility. Test on a spare view first. Private repository users should install manually.
 
 Inspired by [HA Weather Dynamic Background](https://github.com/michaldyr/ha-weather-dynamic-background-card). Independent implementation.
+
 

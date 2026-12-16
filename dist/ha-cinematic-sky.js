@@ -36,6 +36,7 @@ class Sky extends HTMLElement {
   this.cfg=config
   if(this.data)this.hass=this.data
  }
+ static getStubConfig(){return {sky_entity:'sensor.cinematic_sky'}}
  getCardSize(){return 0}
  getGridOptions(){return {columns:1,rows:1}}
  set hass(data){
@@ -193,5 +194,6 @@ if(!customElements.get('ha-cinematic-sky')){
  ;(window.customCards??=[]).push({type:'ha-cinematic-sky',name:'Cinematic Sky',description:'Animated sky for this dashboard view'})
 }
 })()
+
 
 
