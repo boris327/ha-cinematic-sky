@@ -1,4 +1,22 @@
-# Cinematic Sky · 1.1.1
+# Cinematic Sky · 2.0.0-beta.1
+
+## Sky Studio — גרסת בטא
+
+מנוע שמיים משופר, נופים אישיים, אסטרונומיה מקומית, תחזית בתנועה, עורך חי, מצב מסך קיר וייצוא סרטון דמו. פתחו **[studio-demo.html](studio-demo.html)** לדמו עצמאי עם נתונים מדומים, ללא חיבור לבית שלכם.
+
+**[מדריך התכונות, ההגדרות והבדיקות](STUDIO.md)** כולל את כל האפשרויות החדשות. ההתקנה והכרטיס הקיימים נשמרים; התכונות שמשנות את ממשק הלשונית כבויות כברירת מחדל.
+
+```yaml
+type: custom:ha-cinematic-sky
+sky_entity: sensor.cinematic_sky
+profile: cinematic
+landscape: mountains
+forecast_controls: true
+studio_controls: true
+adaptive_theme: true
+```
+
+זו גרסת בטא: נבדקה מקומית ב־Python, JavaScript ובדפדפן, כולל ניגון MP4 שיוצא מהסטודיו. טרם אומתה בהתקנת Home Assistant חיה או בטאבלט פיזי. מומלץ להתחיל בלשונית נפרדת.
 
 ## חיפוש כתובת משופר
 
@@ -23,10 +41,10 @@
 
 - חיישן רטוב או עוצמה חיובית מקבלים קדימות על פני דיווח יבש. חיישן כבוי אינו מבטל דיווח גשם מספק אחר. חיישן עוצמה חייב לספק mm/h או in/h.
 - מקור גיבוי משמש אם המקור הראשי חסר או לא זמין. Open-Meteo מוסיף נתוני שכבות עננים ומשמש מקור אחרון. כשל בכל המקורות מציג שמיים אפורים. התחזית האזורית עשויה להחמיץ גשם מקומי.
-- בחרו live גם במצב ההדמיה וגם בשעה לחזרה לשידור חי. סימולציית השעה משתמשת באזור הזמן של Home Assistant. הירח מציג מופע מחושב במיקום גרפי קבוע.
+- בחרו live גם במצב ההדמיה וגם בשעה לחזרה לשידור חי. סימולציית השעה משתמשת באזור הזמן של Home Assistant. במצב חי עם קואורדינטות הירח מוצג במיקום מחושב; בהדמיה מיקומו להמחשה.
 - הפעילו אבחון כדי לראות את המנוע, קצב הפריימים, המקור, סיבת הבחירה וזמן העדכון. מקף מציין נתון חסר. rain_sensor מציין חיישן רטוב. שדה Rain הוא קצב מקומי או אומדן שעתי ממשקעי המודל כשהוא המקור.
 - התוסף מצייר עננים באמצעות WebGL עם גיבוי Canvas. מצב battery מגביל ל־15 פריימים בשנייה. מצב soft מרכך את הצבעים. סרטונים אישיים מוגדרים בכרטיס לפי הדוגמה בהמשך.
-- בדיקות מקומיות כוללות סימולציה ומבחני קוד. התקנת גרסה 1.0 ב־Home Assistant פעיל טרם אומתה.
+- בדיקות מקומיות כוללות סימולציה ומבחני קוד. התקנת גרסת הבטא ב־Home Assistant פעיל טרם אומתה.
 
 ## התקנת הגרסה היציבה דרך HACS
 
@@ -98,7 +116,7 @@ videos:
   rainy_night: /local/sky/rain-night.mp4
 ```
 
-Priority is condition_phase, condition, then phase (sunrise, day, sunset or night). Local videos loop silently with a 3-second fade. Without playback, Canvas supplies the sky. The sun follows elevation and azimuth on a stylized east-to-west arc. The moon phase is calculated and its position is illustrative. Wind and cloud coverage affect the cloud layers. Set lightning to false to suppress storm flashes. Reduced motion freezes the scene.
+Priority is condition_phase, condition, then phase (sunrise, day, sunset or night). Local videos loop silently with a 3-second fade. Without playback, Canvas supplies the sky. The sun follows elevation and azimuth on a stylized east-to-west arc. Moon position and phase are calculated when coordinates are available; previews and cards without coordinates use an illustrative moon. Wind and cloud coverage affect the cloud layers. Set lightning to false to suppress storm flashes. Reduced motion freezes the scene.
 
 The card attaches to the dashboard view DOM. Custom layouts and frontend updates may affect compatibility. Test on a spare view first. Private repository users should install manually.
 

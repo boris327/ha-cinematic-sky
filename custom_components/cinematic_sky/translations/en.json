@@ -39,7 +39,18 @@
           "stars": "Stars",
           "shooting_stars": "Shooting Stars",
           "snow": "Snow",
-          "diagnostics": "Diagnostics"
+          "diagnostics": "Diagnostics",
+          "profile": "Display profile",
+          "landscape": "Landscape",
+          "landscape_height": "Landscape height",
+          "sky_bearing": "View bearing in degrees from north",
+          "wall_idle": "Wall display idle seconds",
+          "constellations": "Constellation lines",
+          "rainbow": "Rainbow when conditions permit",
+          "adaptive_theme": "Adaptive card colors",
+          "wall_mode": "Wall display when idle",
+          "forecast_controls": "Forecast toolbar",
+          "studio_controls": "Live studio button"
         }
       },
       "user": {
@@ -116,7 +127,18 @@
           "stars": "Stars",
           "shooting_stars": "Shooting Stars",
           "snow": "Snow",
-          "diagnostics": "Diagnostics"
+          "diagnostics": "Diagnostics",
+          "profile": "Display profile",
+          "landscape": "Landscape",
+          "landscape_height": "Landscape height",
+          "sky_bearing": "View bearing in degrees from north",
+          "wall_idle": "Wall display idle seconds",
+          "constellations": "Constellation lines",
+          "rainbow": "Rainbow when conditions permit",
+          "adaptive_theme": "Adaptive card colors",
+          "wall_mode": "Wall display when idle",
+          "forecast_controls": "Forecast toolbar",
+          "studio_controls": "Live studio button"
         }
       },
       "init": {
