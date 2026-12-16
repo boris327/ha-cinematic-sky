@@ -39,7 +39,18 @@
           "stars": "כוכבים",
           "shooting_stars": "כוכבים נופלים",
           "snow": "שלג וברד",
-          "diagnostics": "הצגת אבחון על הרקע"
+          "diagnostics": "הצגת אבחון על הרקע",
+          "profile": "פרופיל תצוגה",
+          "landscape": "נוף",
+          "landscape_height": "גובה הנוף",
+          "sky_bearing": "כיוון המבט במעלות מצפון",
+          "wall_idle": "המתנה למסך קיר בשניות",
+          "constellations": "קבוצות כוכבים",
+          "rainbow": "קשת בתנאים מתאימים",
+          "adaptive_theme": "צבעי כרטיסים מותאמים",
+          "wall_mode": "מסך קיר בזמן חוסר פעילות",
+          "forecast_controls": "סרגל תחזית",
+          "studio_controls": "כפתור סטודיו חי"
         }
       },
       "user": {
@@ -116,7 +127,18 @@
           "stars": "כוכבים",
           "shooting_stars": "כוכבים נופלים",
           "snow": "שלג וברד",
-          "diagnostics": "הצגת אבחון על הרקע"
+          "diagnostics": "הצגת אבחון על הרקע",
+          "profile": "פרופיל תצוגה",
+          "landscape": "נוף",
+          "landscape_height": "גובה הנוף",
+          "sky_bearing": "כיוון המבט במעלות מצפון",
+          "wall_idle": "המתנה למסך קיר בשניות",
+          "constellations": "קבוצות כוכבים",
+          "rainbow": "קשת בתנאים מתאימים",
+          "adaptive_theme": "צבעי כרטיסים מותאמים",
+          "wall_mode": "מסך קיר בזמן חוסר פעילות",
+          "forecast_controls": "סרגל תחזית",
+          "studio_controls": "כפתור סטודיו חי"
         }
       },
       "init": {

@@ -1,5 +1,15 @@
 # Changes
 
+## 2.0.0-beta.1
+- Add cloud self-shadowing/scattering, layered light shafts, sliding wet-glass droplets, horizon fog and conditional rainbows.
+- Calculate location-aware sun/moon and sidereal bright-star/constellation positions, with a configurable view bearing.
+- Add sea, mountain, city and forest horizons and local image processing in the studio.
+- Fetch bounded hourly model forecasts in the existing request; add labeled forecast playback, scrubbing and return to live.
+- Add Hebrew/English visual card studio, live preview, four display profiles and scoped adaptive card colors.
+- Add optional inactivity wall display with touch/keyboard exit, and simulated scene video export with cancellation and cleanup.
+- Split frontend source into dependency-free build modules and add astronomy, forecast and actual browser/export regressions.
+- Package as beta pending live Home Assistant and physical tablet verification.
+
 ## 1.1.1
 - Save the selected address directly on Submit during setup and editing. Open the map only on explicit request.
 

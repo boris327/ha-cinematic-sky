@@ -9,7 +9,7 @@ DOMAIN = "cinematic_sky"
 PLATFORMS = [Platform.SENSOR]
 CARD = "ha-cinematic-sky.js"
 PATH = f"/cinematic_sky/{CARD}"
-MODULE = f"{PATH}?v=1.1.1"
+MODULE = f"{PATH}?v=2.0.0-beta.1"
 
 
 async def async_setup(hass, config):

@@ -27,6 +27,7 @@ class Response:
     calls = 0
     def get(self,*args,**kwargs):
         self.calls+=1
+        self.params = kwargs.get("params", {})
         return self
     async def __aenter__(self):
         return self
@@ -36,7 +37,9 @@ class Response:
         pass
     async def json(self):
         return {"current":dict(weather_code=1,cloud_cover=56,wind_speed_10m=10,
-                               wind_direction_10m=170,precipitation=0,interval=900)}
+                               wind_direction_10m=170,precipitation=0,interval=900),
+                "hourly":{"time":[now.replace(minute=0,second=0,microsecond=0).isoformat()],
+                          "weather_code":[61], "precipitation":[1]}}
 
 
 async def run():
@@ -50,6 +53,10 @@ async def run():
     attrs=sensor._attr_extra_state_attributes
     assert sensor._attr_native_value=="rainy" and attrs["reason"]=="rain_sensor"
     assert attrs["rain_rate_mmh"] is None and attrs["model_condition"]=="partlycloudy"
+    assert len(attrs["forecast"]) == 1 and attrs["forecast"][0]["condition"] == "rainy"
+    assert "precipitation_probability" in fake.params["hourly"]
+    assert fake.params["timezone"] == "UTC" and fake.params["forecast_hours"] == 25
+    assert attrs["latitude"] == 40 and attrs["longitude"] == 1
     states[name].state="sunny"
     await sensor.async_update()
     assert sensor._attr_native_value=="rainy"
@@ -63,6 +70,7 @@ async def run():
     sensor.updated=None
     await sensor.async_update()
     assert sensor._attr_native_value=="unknown"
+    assert sensor._attr_extra_state_attributes["forecast"] == []
     print("PASS: source conflict, dry recovery, location isolation, missing model, poll cache")
 
 asyncio.run(run())

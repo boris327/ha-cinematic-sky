@@ -12,6 +12,7 @@ from homeassistant.util import dt as dt_util
 
 from .weather import condition, resolve
 from .settings import DEFAULTS
+from .forecast import HOURLY, hourly_forecast
 
 SCAN_INTERVAL = timedelta(minutes=1)
 URL = "https://api.open-meteo.com/v1/forecast"
@@ -35,6 +36,7 @@ class SkySensor(SensorEntity):
         self.cfg = cfg
         self.settings = {key: cfg.get(key, default) for key, default in DEFAULTS.items()}
         self.weather = {}
+        self.forecast = []
         self.next_fetch = 0
         self.updated = None
 
@@ -46,11 +48,16 @@ class SkySensor(SensorEntity):
                 "longitude": round(self.observer.longitude, 2),
                 "current": "weather_code,rain,showers,precipitation,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,relative_humidity_2m,temperature_2m,shortwave_radiation",
                 "wind_speed_unit": "kmh",
+                "hourly": ",".join(HOURLY),
+                "forecast_hours": 25,
+                "timezone": "UTC",
             }
             try:
                 async with self.session.get(URL, params=params, timeout=10) as response:
                     response.raise_for_status()
-                    data = (await response.json())["current"]
+                    payload = await response.json()
+                    data = payload["current"]
+                    self.forecast = hourly_forecast(payload.get("hourly"), self.observer, dt_util.utcnow())
                     self.weather = {
                         **{key: data.get(key) for key in ("cloud_cover_low", "cloud_cover_mid", "cloud_cover_high",
                                                           "visibility", "shortwave_radiation")},
@@ -145,6 +152,11 @@ class SkySensor(SensorEntity):
             "elevation": solar.get("elevation", round(elevation(self.observer, display), 3)),
             "azimuth": solar.get("azimuth", round(azimuth(self.observer, display), 3)),
             "moon_phase": round(phase(display.date()) / 28, 4),
+            "latitude": round(self.observer.latitude, 2),
+            "longitude": round(self.observer.longitude, 2),
+            "sky_time": display.isoformat(), "time_zone": getattr(home, "time_zone", "UTC"),
+            "forecast": self.forecast if fresh else [],
+            "forecast_source": "Open-Meteo", "forecast_updated": self.weather.get("weather_time_utc"),
             "source": source, "reason": reason, "model_condition": model,
             "local_rain": wet, "rain_rate_mmh": rate if rate is not None else (model_rate if source=="Open-Meteo" and not wet and fresh else None),
             "weather_available": state != "unknown",
