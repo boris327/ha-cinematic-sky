@@ -2,9 +2,9 @@
   "title": "Cinematic Sky",
   "config": {
     "step": {
-      "user": {
+      "settings": {
         "title": "Sky settings",
-        "description": "Search for an address or select a point on the map. The initial pin is your Home Assistant home. Address search may send your query to an external service. Coordinates rounded to two decimal places are sent to Open-Meteo. Near home, automatic mode detects IMS entities. A wet sensor takes priority. Leave preview and hour on live for actual conditions.",
+        "description": "Check the pin and move it if necessary before saving. Search for an address or select a point on the map. The initial pin is your Home Assistant home. Address search may send your query to an external service. Coordinates rounded to two decimal places are sent to Open-Meteo. Near home, automatic mode detects IMS entities. A wet sensor takes priority. Leave preview and hour on live for actual conditions.",
         "data": {
           "location": "Sky location",
           "lightning": "Lightning flashes",
@@ -40,18 +40,48 @@
           "shooting_stars": "Shooting Stars",
           "snow": "Snow",
           "diagnostics": "Diagnostics"
+        }
+      },
+      "user": {
+        "title": "Location and settings",
+        "menu_options": {
+          "address": "Enhanced address search",
+          "settings": "Map and display settings"
+        }
+      },
+      "address": {
+        "title": "Enhanced address search",
+        "description": "Enter a city and optionally a street and house number. Submitting sends these fields to Photon by Komoot. Choose the map to avoid sending address text. Omit apartment numbers. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "data": {
+          "city": "City or locality",
+          "street": "Street",
+          "number": "House number",
+          "israel": "Search Israel only",
+          "manual": "Skip search and open the map"
+        }
+      },
+      "results": {
+        "title": "Select a result",
+        "description": "Select a result, then confirm its pin on the map. Partial matches do not confirm a house number. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "data": {
+          "choice": "Search results"
         }
       }
     },
     "abort": {
       "already_configured": "Already configured. Use Configure to edit the location."
+    },
+    "error": {
+      "invalid_address": "Enter a city, and include a street if entering a house number.",
+      "no_matches": "No matches. Try another spelling, the city alone or use the map.",
+      "lookup_failed": "Address service unavailable. Retry or use the map."
     }
   },
   "options": {
     "step": {
-      "init": {
+      "settings": {
         "title": "Sky settings",
-        "description": "Search for an address or select a point on the map. The initial pin is your Home Assistant home. Address search may send your query to an external service. Coordinates rounded to two decimal places are sent to Open-Meteo. Near home, automatic mode detects IMS entities. A wet sensor takes priority. Leave preview and hour on live for actual conditions.",
+        "description": "Check the pin and move it if necessary before saving. Search for an address or select a point on the map. The initial pin is your Home Assistant home. Address search may send your query to an external service. Coordinates rounded to two decimal places are sent to Open-Meteo. Near home, automatic mode detects IMS entities. A wet sensor takes priority. Leave preview and hour on live for actual conditions.",
         "data": {
           "location": "Sky location",
           "lightning": "Lightning flashes",
@@ -88,7 +118,37 @@
           "snow": "Snow",
           "diagnostics": "Diagnostics"
         }
+      },
+      "init": {
+        "title": "Location and settings",
+        "menu_options": {
+          "address": "Enhanced address search",
+          "settings": "Map and display settings"
+        }
+      },
+      "address": {
+        "title": "Enhanced address search",
+        "description": "Enter a city and optionally a street and house number. Submitting sends these fields to Photon by Komoot. Choose the map to avoid sending address text. Omit apartment numbers. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "data": {
+          "city": "City or locality",
+          "street": "Street",
+          "number": "House number",
+          "israel": "Search Israel only",
+          "manual": "Skip search and open the map"
+        }
+      },
+      "results": {
+        "title": "Select a result",
+        "description": "Select a result, then confirm its pin on the map. Partial matches do not confirm a house number. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "data": {
+          "choice": "Search results"
+        }
       }
+    },
+    "error": {
+      "invalid_address": "Enter a city, and include a street if entering a house number.",
+      "no_matches": "No matches. Try another spelling, the city alone or use the map.",
+      "lookup_failed": "Address service unavailable. Retry or use the map."
     }
   }
 }
