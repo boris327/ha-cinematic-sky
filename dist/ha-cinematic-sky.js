@@ -32,7 +32,7 @@ function clouds(){
 let texture
 class Sky extends HTMLElement {
  setConfig(config){
-  if(!config.weather_entity)throw Error('Set weather_entity')
+  config={...config,weather_entity:config.sky_entity||config.weather_entity||'sensor.cinematic_sky'}
   this.cfg=config
   if(this.data)this.hass=this.data
  }
@@ -41,7 +41,7 @@ class Sky extends HTMLElement {
  set hass(data){
   this.data=data
   if(!this.cfg)return
-  const w=data.states[this.cfg.weather_entity],s=data.states[this.cfg.sun_entity||'sun.sun']
+  const w=data.states[this.cfg.weather_entity],s=(this.cfg.sky_entity||this.cfg.weather_entity==='sensor.cinematic_sky')?w:data.states[this.cfg.sun_entity||'sun.sun']
   const a=w?.attributes||{}, state=w?.state||'sunny'
   const rain=/rain|pouring/.test(state), snow=/snow|hail/.test(state)
   const heavy=rain||snow||state==='lightning'
@@ -57,9 +57,14 @@ class Sky extends HTMLElement {
   const phase=this.goal.elevation < -5?'night':this.goal.elevation<8?(this.goal.azimuth<180?'sunrise':'sunset'):'day'
   const clips=this.cfg.videos||{}
   this.url=clips[state+'_'+phase]||clips[state]||clips[phase]||''
+  const previous=this.paused
+  this.paused=a.animations===false
+  this.flashes=this.cfg.lightning??a.lightning??true
   this.syncVideo()
-  if(this.layer&&this.motion.matches)this.paint(0)
+  if(this.layer&&previous!==this.paused)this.resume()
+  if(this.layer&&this.still)this.paint(0)
  }
+ get still(){return this.motion.matches||this.paused}
  syncVideo(){
   if(!this.layer||this.url===this.active)return
   this.active=this.url
@@ -74,7 +79,7 @@ class Sky extends HTMLElement {
   v.onerror=()=>v.style.opacity=0
   v.src=this.url
   this.layer.insertBefore(v,this.fg)
-  if(!document.hidden&&!this.motion.matches)v.play().catch(()=>{})
+  if(!document.hidden&&!this.still)v.play().catch(()=>{})
  }
  connectedCallback(){
   this.style.display='none'
@@ -105,7 +110,7 @@ class Sky extends HTMLElement {
   }
   this.resume=()=>{
    cancelAnimationFrame(this.id)
-   if(document.hidden||this.motion.matches){this.video?.pause();this.paint(0);return}
+   if(document.hidden||this.still){this.video?.pause();this.paint(0);return}
    this.video?.play().catch(()=>{})
    this.id=requestAnimationFrame(frame)
   }
@@ -177,7 +182,7 @@ class Sky extends HTMLElement {
    if(snow){f.arc(x,y,z*2,0,7);f.fill()}
    else{f.moveTo(x,y);f.lineTo(x+p.wind*.15,y+z*18);f.stroke()}
   }
-  if(p.storm>.5&&!this.motion.matches&&this.cfg.lightning!==false){
+  if(p.storm>.5&&!this.still&&this.flashes){
    f.globalAlpha=.32*Math.exp(-mod(t+3,11)*6);f.fillRect(0,0,W,H)
   }
   f.globalAlpha=1
@@ -188,4 +193,5 @@ if(!customElements.get('ha-cinematic-sky')){
  ;(window.customCards??=[]).push({type:'ha-cinematic-sky',name:'Cinematic Sky',description:'Animated sky for this dashboard view'})
 }
 })()
+
 

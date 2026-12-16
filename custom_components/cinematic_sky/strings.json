@@ -1,0 +1,32 @@
+{
+  "title": "Cinematic Sky",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sky settings",
+        "description": "Search for an address or select a point on the map. The initial pin is your Home Assistant home. Address search may send your query to an external service. Coordinates rounded to two decimal places are sent to Open-Meteo.",
+        "data": {
+          "location": "Sky location",
+          "lightning": "Lightning flashes",
+          "animations": "Animations"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Already configured. Use Configure to edit the location."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Sky settings",
+        "description": "Search for an address or select a point on the map. The initial pin is your Home Assistant home. Address search may send your query to an external service. Coordinates rounded to two decimal places are sent to Open-Meteo.",
+        "data": {
+          "location": "Sky location",
+          "lightning": "Lightning flashes",
+          "animations": "Animations"
+        }
+      }
+    }
+  }
+}

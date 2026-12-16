@@ -1,4 +1,25 @@
-# Cinematic Sky
+# Cinematic Sky · 0.2.0
+
+## הגדרה דרך מכשירים ושירותים
+
+1. הורידו את המאגר דרך Code → Download ZIP וחלצו אותו. העתיקו את כל תיקיית ‎`custom_components/cinematic_sky` אל ‎`/config/custom_components/cinematic_sky`. ודאו שקובץ manifest.json נמצא ישירות בתיקייה הזו.
+2. העתיקו את ‎`dist/ha-cinematic-sky.js` אל ‎`/config/www/ha-cinematic-sky.js`. בהגדרות לוחות הבקרה הוסיפו משאב מסוג JavaScript Module בכתובת ‎`/local/ha-cinematic-sky.js?v=2`. אם המשאב כבר קיים עדכנו את כתובתו במקום להוסיף כפילות.
+3. הפעילו מחדש את Home Assistant ורעננו את הדפדפן. פתחו הגדרות ← מכשירים ושירותים ← הוספת אינטגרציה ← Cinematic Sky.
+4. חפשו כתובת ובחרו תוצאה או הזיזו את הסמן במפה. המיקום ההתחלתי מועתק ממיקום הבית. שינוי מיקום הבית בעתיד אינו מזיז את הסמן אוטומטית. לשינוי המיקום, ההנפשות או הברקים פתחו את הגדרות האינטגרציה.
+5. הוסיפו כרטיס ידני אחד ללשונית. אם כבר יש כרטיס ישן החליפו את הגדרות הישויות שלו בדוגמה הבאה. בדקו את שם החיישן בכלי המפתחים אם קיים חיישן בשם זהה.
+
+```yaml
+type: custom:ha-cinematic-sky
+sky_entity: sensor.cinematic_sky
+```
+
+המיקום משותף לכל הכרטיסים שמחוברים לחיישן. הגדרת lightning בכרטיס גוברת על המתג באינטגרציה. הגדרת הפחתת התנועה במכשיר גוברת על מתג ההנפשות.
+
+### פרטיות ומקורות
+
+חיפוש כתובת עשוי לשלוח את מחרוזת החיפוש לשירות חיצוני של בורר המיקום. אפשר לבחור ישירות במפה. הנקודה המדויקת נשמרת בהגדרות Home Assistant. חישוב השמש מקומי ומתעדכן בכל דקה. נתוני [Open-Meteo](https://open-meteo.com/) מתעדכנים כל 15 דקות לפי קואורדינטות מעוגלות לשתי ספרות. הנתונים מתארים את האזור לפי מודל מזג אוויר. אחרי שעה ללא נתונים מוצג רקע שמיים בסיסי. השירות החינמי מיועד לשימוש לא מסחרי לפי [תנאי הספק](https://open-meteo.com/en/terms).
+
+## Standalone card without the integration
 
 Animated Home Assistant dashboard background. Open **demo.html** from a downloaded checkout to preview eight scenes with simulated data. No build or external service required.
 
@@ -32,3 +53,4 @@ Priority is condition_phase, condition, then phase (sunrise, day, sunset or nigh
 The card attaches to the dashboard view DOM. Custom layouts and frontend updates may affect compatibility. Test on a spare view first. Private repository users should install manually.
 
 Inspired by [HA Weather Dynamic Background](https://github.com/michaldyr/ha-weather-dynamic-background-card). Independent implementation.
+

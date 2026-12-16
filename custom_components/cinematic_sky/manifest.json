@@ -1,0 +1,10 @@
+{
+  "domain": "cinematic_sky",
+  "name": "Cinematic Sky",
+  "codeowners": ["@boris327"],
+  "config_flow": true,
+  "documentation": "https://github.com/boris327/ha-cinematic-sky",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.2.0"
+}
