@@ -1,5 +1,8 @@
 # Changes
 
+## 1.1.0
+- Add Hebrew and English address search, optional Israeli filtering, house and street fallback, ten results and map confirmation for new and existing installations.
+
 ## 1.0.0
 - Bundle four locally rendered Full HD MP4 sky loops with automatic selection, WebGL effects and Canvas fallback.
 - Enable video for upgrades, keep existing dashboard YAML, and show playback in diagnostics.
