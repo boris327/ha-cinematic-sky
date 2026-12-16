@@ -1,8 +1,21 @@
-# Cinematic Sky · 0.3.0
+# Cinematic Sky · 1.0.0 RC1
 
-Animated skies for Home Assistant. One HACS integration includes both the location settings and the dashboard card.
+**Development preview** · The default HACS installation still tracks main. This branch contains a test build. Open demo.html in the extracted folder for a simulation with accelerated transitions.
 
-## התקנה דרך HACS
+## בדיקת הגרסה
+
+הגרסה נמצאת בענף development. להתקנה ידנית בסביבת בדיקה העתיקו את התיקייה custom_components/cinematic_sky במלואה לתיקיית custom_components בהתקנה שלכם. שמרו קודם עותק של התיקייה הקיימת מחוץ ל־custom_components. הפעילו מחדש את Home Assistant ורעננו את הדפדפן. לשחזור החזירו את התיקייה הקודמת והפעילו מחדש. עדכון רגיל דרך HACS עשוי להחזיר את הגרסה מ־main.
+
+בהגדרות ← מכשירים ושירותים ← Cinematic Sky ← הגדרה בחרו מיקום, מקור ראשי וגיבוי. אפשר להשאיר את המקורות ריקים. במרחק קטן מ־0.01 מעלות בכל ציר ממיקום הבית, זיהוי אוטומטי מנסה להשתמש ב־weather.ims_weather וב־binary_sensor.ims_is_raining כשישויות אלו קיימות. למיקום אחר בחרו במפורש ישויות רלוונטיות או השאירו את המקורות ריקים לשימוש ב־Open-Meteo. מקור מפורש גובר על זיהוי אוטומטי.
+
+- חיישן רטוב או עוצמה חיובית מקבלים קדימות על פני דיווח יבש. חיישן כבוי אינו מבטל דיווח גשם מספק אחר. חיישן עוצמה חייב לספק mm/h או in/h.
+- מקור גיבוי משמש אם המקור הראשי חסר או לא זמין. Open-Meteo מוסיף נתוני שכבות עננים ומשמש מקור אחרון. כשל בכל המקורות מציג שמיים אפורים. התחזית האזורית עשויה להחמיץ גשם מקומי.
+- בחרו live גם במצב ההדמיה וגם בשעה לחזרה לשידור חי. סימולציית השעה משתמשת באזור הזמן של Home Assistant. הירח מציג מופע מחושב במיקום גרפי קבוע.
+- הפעילו אבחון כדי לראות את המנוע, קצב הפריימים, המקור, סיבת הבחירה וזמן העדכון. מקף מציין נתון חסר. rain_sensor מציין חיישן רטוב. שדה Rain הוא קצב מקומי או אומדן שעתי ממשקעי המודל כשהוא המקור.
+- התוסף מצייר עננים באמצעות WebGL עם גיבוי Canvas. מצב battery מגביל ל־15 פריימים בשנייה. מצב soft מרכך את הצבעים. סרטונים אישיים מוגדרים בכרטיס לפי הדוגמה בהמשך.
+- בדיקות מקומיות כוללות סימולציה ומבחני קוד. התקנת גרסת הפיתוח ב־Home Assistant פעיל טרם אומתה.
+
+## התקנת הגרסה היציבה דרך HACS
 
 1. בחרו Add from a GitHub link והדביקו את ‎`https://github.com/boris327/ha-cinematic-sky`. בחרו **Integration** ולחצו Add.
 2. פתחו את Cinematic Sky ובחרו Download. אם מופיעה בחירת גרסה בחרו main. הפעילו מחדש את Home Assistant.
@@ -25,6 +38,23 @@ sky_entity: sensor.cinematic_sky
 ### פרטיות ומקורות
 
 חיפוש כתובת עשוי לשלוח את מחרוזת החיפוש לשירות חיצוני של בורר המיקום. אפשר לבחור ישירות במפה. הנקודה המדויקת נשמרת בהגדרות Home Assistant. חישוב השמש מקומי ומתעדכן בכל דקה. נתוני [Open-Meteo](https://open-meteo.com/) מתעדכנים כל 15 דקות לפי קואורדינטות מעוגלות לשתי ספרות. הנתונים מתארים את האזור לפי מודל מזג אוויר. אחרי שעה ללא נתונים מוצג רקע שמיים בסיסי. השירות החינמי מיועד לשימוש לא מסחרי לפי [תנאי הספק](https://open-meteo.com/en/terms).
+
+## תנועה ובדיקת גשם
+
+כדי לראות מיד גשם ורוח, השתמשו זמנית בכרטיס הבא. מחקו את השורה preview כדי לחזור למזג האוויר האמיתי.
+
+```yaml
+type: custom:ha-cinematic-sky
+sky_entity: sensor.cinematic_sky
+animations: always
+animation_speed: 1.5
+preview: rainy
+```
+
+- animations במצב always מפעיל תנועה גם אם ההנפשות כבויות באינטגרציה או במכשיר. ללא הגדרה זו הכרטיס מכבד את הגדרות הנגישות והאינטגרציה. הבזקי ברקים נשארים כבויים במצב הפחתת תנועה.
+- animation_speed קובע את מהירות העננים ומשבי הרוח בטווח 0.25 עד 4. ברירת המחדל היא 1.
+- גם ביום בהיר מוצגת שכבת עננים דקה להמחשת התנועה. להגבלת העננים לנתוני החיישן הגדירו clear_clouds: false.
+- מצבי בדיקה נוספים כוללים partlycloudy, pouring, snowy וגם lightning-rainy. אלה נתוני הדמיה לכרטיס בלבד.
 
 ## Standalone card without the integration
 
@@ -60,5 +90,8 @@ Priority is condition_phase, condition, then phase (sunrise, day, sunset or nigh
 The card attaches to the dashboard view DOM. Custom layouts and frontend updates may affect compatibility. Test on a spare view first. Private repository users should install manually.
 
 Inspired by [HA Weather Dynamic Background](https://github.com/michaldyr/ha-weather-dynamic-background-card). Independent implementation.
+
+
+
 
 

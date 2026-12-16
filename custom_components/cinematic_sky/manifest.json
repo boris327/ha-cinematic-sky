@@ -8,10 +8,12 @@
   "documentation": "https://github.com/boris327/ha-cinematic-sky",
   "iot_class": "cloud_polling",
   "requirements": [],
-  "version": "0.3.0",
+  "version": "1.0.0rc1",
   "issue_tracker": "https://github.com/boris327/ha-cinematic-sky/issues",
   "dependencies": [
     "frontend",
     "http"
   ]
 }
+
+

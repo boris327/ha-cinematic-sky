@@ -1,0 +1,23 @@
+"""Settings shared by the config flow and the renderer."""
+CHOICES = {
+    "style": ["natural", "soft", "video"],
+    "quality": ["auto", "low", "medium", "high", "battery"],
+    "preview": ["live", "sunny", "partlycloudy", "cloudy", "rainy", "pouring",
+                "lightning-rainy", "fog", "windy", "snowy", "hail", "clear-night"],
+    "hour": ["live"] + [str(i) for i in range(24)],
+}
+SLIDERS = {
+    "interval": (5, 30, 5, 15), "fps": (10, 60, 5, 30),
+    "animation_speed": (0.25, 4, 0.25, 1), "min_drift": (0, 40, 1, 14),
+    "density": (0, 2, 0.1, 1), "depth": (0.5, 2, 0.1, 1),
+    "gust_strength": (0, 2, 0.1, 1), "rain_strength": (0, 2, 0.1, 1),
+    "brightness": (0.4, 1.5, 0.1, 1), "contrast": (0.5, 1.5, 0.1, 1),
+    "dim": (0, 80, 5, 0),
+}
+FLAGS = ("animations", "lightning", "drops", "sun", "glow", "moon", "stars",
+         "shooting_stars", "snow", "diagnostics")
+ENTITIES = {"primary": "weather", "backup": "weather", "rain_entity": "binary_sensor",
+            "rain_rate": "sensor", "wind_entity": "sensor", "humidity_entity": "sensor",
+            "temperature_entity": "sensor"}
+DEFAULTS = {**{k:v[0] for k,v in CHOICES.items()}, **{k:v[3] for k,v in SLIDERS.items()},
+            **{k:k != "diagnostics" for k in FLAGS}, "auto_local": True}

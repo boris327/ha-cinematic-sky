@@ -9,7 +9,7 @@ DOMAIN = "cinematic_sky"
 PLATFORMS = [Platform.SENSOR]
 CARD = "ha-cinematic-sky.js"
 PATH = f"/cinematic_sky/{CARD}"
-MODULE = f"{PATH}?v=0.3.0"
+MODULE = f"{PATH}?v=1.0.0rc1"
 
 
 async def async_setup(hass, config):
@@ -33,3 +33,5 @@ async def _reload(hass, entry):
 
 async def async_unload_entry(hass, entry):
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
+
+

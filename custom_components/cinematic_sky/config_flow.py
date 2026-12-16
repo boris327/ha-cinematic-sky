@@ -5,15 +5,26 @@ from homeassistant.core import callback
 from homeassistant.helpers import selector
 
 from . import DOMAIN
+from .settings import CHOICES, DEFAULTS, ENTITIES, FLAGS, SLIDERS
 
 
 def schema(hass, previous):
     home = {"latitude": hass.config.latitude, "longitude": hass.config.longitude}
-    return vol.Schema({
-        vol.Required("location", default=previous.get("location", home)): selector.LocationSelector(),
-        vol.Required("lightning", default=previous.get("lightning", True)): selector.BooleanSelector(),
-        vol.Required("animations", default=previous.get("animations", True)): selector.BooleanSelector(),
-    })
+    values = {**DEFAULTS, **previous}
+    fields = {vol.Required("location", default=previous.get("location", home)): selector.LocationSelector()}
+    def field(key):
+        return vol.Required(key, default=values[key])
+    fields[field("auto_local")] = selector.BooleanSelector()
+    for key, domain in ENTITIES.items():
+        marker = vol.Optional(key, description={"suggested_value": previous[key]}) if previous.get(key) else vol.Optional(key)
+        fields[marker] = selector.EntitySelector({"domain": domain})
+    for key, options in CHOICES.items():
+        fields[field(key)] = selector.SelectSelector({"options": options, "mode": "dropdown"})
+    for key, (low, high, step, _) in SLIDERS.items():
+        fields[field(key)] = selector.NumberSelector({"min": low, "max": high, "step": step})
+    for key in FLAGS:
+        fields[field(key)] = selector.BooleanSelector()
+    return vol.Schema(fields)
 
 
 class SkyFlow(config_entries.ConfigFlow, domain=DOMAIN):

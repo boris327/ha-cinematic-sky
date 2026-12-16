@@ -1,0 +1,11 @@
+# Changes
+
+## 1.0.0rc1 · development
+- Prefer configured local rain reports and weather sources, with automatic near-home IMS discovery and regional fallback.
+- Render animated layered clouds with WebGL and Canvas fallback, dark precipitation, wind, wet glass, snow, hail, lunar phases and configurable lighting.
+- Add controls for simulation, diagnostics, frame budget and motion, with a Hebrew simulator and offline regression tests.
+- Verify locally with node tests/card.cjs and Python tests/weather_test.py, tests/sensor_test.py and tests/package_test.py.
+- Pending validation on an installed Home Assistant instance and physical tablet hardware.
+
+## 0.3.0 · stable
+- Bundle and register the dashboard module with the integration.

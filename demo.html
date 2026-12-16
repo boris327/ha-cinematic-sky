@@ -1,28 +1,52 @@
-<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cinematic Sky</title>
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cinematic Sky · מעבדת מזג אוויר</title>
 <style>
-body{margin:0;font:16px system-ui;color:white;background:#172337}sky-demo{display:block;min-height:100vh}
-main{padding:6vw}h1{font-size:clamp(36px,6vw,90px);font-weight:300;margin:12px 0}small{letter-spacing:4px}
-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;width:fit-content;background:#08193477;backdrop-filter:blur(16px);border-radius:25px}
-button{cursor:pointer;font:inherit;background:none;color:white;border:0;border-radius:18px;padding:9px 16px}button[aria-pressed=true]{background:white;color:#123}
+*{box-sizing:border-box}body{margin:0;font:16px Arial,sans-serif;color:white;background:#172337}
+sky-demo{display:block;min-height:100dvh;isolation:isolate}
+main{padding:5vw;max-width:740px;text-shadow:0 2px 14px #10213988}
+h1{font-size:clamp(42px,6vw,94px);font-weight:400;margin:18px 0;letter-spacing:-.04em}
+small{letter-spacing:4px;font-weight:bold}
+section{margin-top:28px;padding:20px;border:1px solid #ffffff40;background:#071a328c;backdrop-filter:blur(20px);border-radius:24px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+button{cursor:pointer;font:inherit;background:#ffffff12;color:white;border:1px solid #ffffff24;border-radius:18px;padding:9px 16px}
+button[aria-pressed=true],button:hover{background:white;color:#123}
+label{display:flex;gap:12px;align-items:center;margin:16px 0}input[type=range]{flex:1;min-width:60px;accent-color:#fff}
+footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+@media(max-width:650px){section{padding:12px}button{padding:8px 10px}main{padding-bottom:150px}sky-demo>output{max-width:92vw;font-size:11px!important}}
 </style>
-<sky-demo><main><small>CINEMATIC SKY</small><h1></h1><nav></nav></main></sky-demo>
+<sky-demo><main><small>CINEMATIC SKY &nbsp; / &nbsp; 1.0 RC</small>
+<h1></h1><div id="caption"></div>
+<section><nav></nav>
+<label>שעת היום<input type="range" min="0" max="23" id="hour" value="11"><span id="clock"></span></label>
+<label>מהירות רוח<input type="range" min="0" max="65" id="wind" value="20"><span id="speed"></span></label>
+<footer><button id="pause">השהיה</button><button id="check">שחזור דיווח גשם מקומי</button>
+<label><input type="checkbox" id="debug" checked>אבחון</label></footer>
+</section></main></sky-demo>
 <script src="dist/ha-cinematic-sky.js"></script>
 <script>
-const sky=document.createElement('ha-cinematic-sky')
-sky.setConfig({weather_entity:'weather.demo'})
-document.querySelector('sky-demo').append(sky)
-for(const [name,state,elevation,azimuth] of [
- ['זריחה','sunny',3,88],['יום בהיר','sunny',54,155],['עננים','partlycloudy',35,208],
- ['גשם','rainy',25,190],['סופה','lightning-rainy',12,250],['שלג','snowy',15,165],
- ['שקיעה','partlycloudy',2,262],['לילה','clear-night',-25,310]]){
+const sky=document.createElement('ha-cinematic-sky'),el=id=>document.getElementById(id)
+const choices=[['בהיר','sunny'],['עננים','partlycloudy'],['סגרירי','cloudy'],['גשם','rainy'],['מבול','pouring'],['סערה','lightning-rainy'],['ערפל','fog'],['רוח','windy'],['שלג','snowy'],['ברד','hail'],['זריחה','sunny',6],['שקיעה','partlycloudy',18],['לילה','clear-night',23]]
+let index=3,paused=false,replay=false
+function render(){
+ const [name,state]=choices[index],h=Number(el('hour').value),v=Number(el('wind').value)
+ document.querySelector('h1').textContent=replay?'גשם מקומי':name
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',!replay&&index===i))
+ el('clock').textContent=String(h).padStart(2,'0')+':00'
+ el('speed').textContent=v+' קמ״ש'
+ el('caption').textContent=replay?'הדמיה • החיישן המקומי מזהה גשם למרות דיווח על עננות חלקית':'הדמיה • בחרו מזג אוויר ושעה כדי לראות את המעבר'
+ sky.setConfig({sky_entity:'sensor.demo',transition_seconds:.65,rain_entity:'binary_sensor.demo',animations:paused?'off':'auto',diagnostics:el('debug').checked})
+ sky.hass={states:{'sensor.demo':{state:replay?'partlycloudy':state,attributes:{wind_speed:v,wind_bearing:replay?170:255,cloud_coverage:replay?56:undefined,elevation:60*Math.sin((h-6)*Math.PI/12)+1,azimuth:h*15,source:'Simulation',model_condition:replay?'partlycloudy':state}},'binary_sensor.demo':{state:replay?'on':'off'}}}
+}
+choices.forEach(([name,state,h],i)=>{
  const btn=document.createElement('button')
  btn.textContent=name
- btn.onclick=()=>{
-  document.querySelector('h1').textContent=name
-  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
-  sky.hass={states:{'weather.demo':{state,attributes:{wind_speed:14}},'sun.sun':{attributes:{elevation,azimuth}}}}
- }
+ btn.onclick=()=>{replay=false;index=i;el('hour').value=h??11;el('wind').value=state==='windy'?55:20;render()}
  document.querySelector('nav').append(btn)
- if(name==='שקיעה')btn.click()
-}
+})
+el('check').onclick=()=>{replay=true;el('hour').value=11;el('wind').value=10;render()}
+el('pause').onclick=()=>{paused=!paused;el('pause').textContent=paused?'המשך':'השהיה';render()}
+for(const key of ['wind','hour','debug'])el(key).oninput=render
+render()
+document.querySelector('sky-demo').append(sky)
 </script></html>
