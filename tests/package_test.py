@@ -14,3 +14,6 @@ for file in package.rglob("*.json"):
     json.loads(file.read_text(encoding="utf8"))
 for file in package.glob("*.py"):
     compile(file.read_text(encoding="utf8"), str(file), "exec")
+for name in ("day", "dusk", "night", "rain"):
+    payload=(package / "www" / "sky" / (name + ".mp4")).read_bytes()
+    assert payload[4:8] == b"ftyp" and b"avc1" in payload

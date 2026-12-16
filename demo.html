@@ -15,12 +15,12 @@ label{display:flex;gap:12px;align-items:center;margin:16px 0}input[type=range]{f
 footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 @media(max-width:650px){section{padding:12px}button{padding:8px 10px}main{padding-bottom:150px}sky-demo>output{max-width:92vw;font-size:11px!important}}
 </style>
-<sky-demo><main><small>CINEMATIC SKY &nbsp; / &nbsp; 1.0 RC</small>
+<sky-demo><main><small>CINEMATIC SKY &nbsp; / &nbsp; 1.0</small>
 <h1></h1><div id="caption"></div>
 <section><nav></nav>
 <label>שעת היום<input type="range" min="0" max="23" id="hour" value="11"><span id="clock"></span></label>
 <label>מהירות רוח<input type="range" min="0" max="65" id="wind" value="20"><span id="speed"></span></label>
-<footer><button id="pause">השהיה</button><button id="check">שחזור דיווח גשם מקומי</button>
+<footer><label><input type="checkbox" id="videoMode" checked>וידאו</label><button id="pause">השהיה</button><button id="check">שחזור דיווח גשם מקומי</button>
 <label><input type="checkbox" id="debug" checked>אבחון</label></footer>
 </section></main></sky-demo>
 <script src="dist/ha-cinematic-sky.js"></script>
@@ -35,7 +35,7 @@ function render(){
  el('clock').textContent=String(h).padStart(2,'0')+':00'
  el('speed').textContent=v+' קמ״ש'
  el('caption').textContent=replay?'הדמיה • החיישן המקומי מזהה גשם למרות דיווח על עננות חלקית':'הדמיה • בחרו מזג אוויר ושעה כדי לראות את המעבר'
- sky.setConfig({sky_entity:'sensor.demo',transition_seconds:.65,rain_entity:'binary_sensor.demo',animations:paused?'off':'auto',diagnostics:el('debug').checked})
+ sky.setConfig({sky_entity:'sensor.demo',style:el('videoMode').checked?'video':'natural',transition_seconds:.65,rain_entity:'binary_sensor.demo',animations:paused?'off':'auto',diagnostics:el('debug').checked})
  sky.hass={states:{'sensor.demo':{state:replay?'partlycloudy':state,attributes:{wind_speed:v,wind_bearing:replay?170:255,cloud_coverage:replay?56:undefined,elevation:60*Math.sin((h-6)*Math.PI/12)+1,azimuth:h*15,source:'Simulation',model_condition:replay?'partlycloudy':state}},'binary_sensor.demo':{state:replay?'on':'off'}}}
 }
 choices.forEach(([name,state,h],i)=>{

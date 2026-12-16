@@ -9,12 +9,13 @@ DOMAIN = "cinematic_sky"
 PLATFORMS = [Platform.SENSOR]
 CARD = "ha-cinematic-sky.js"
 PATH = f"/cinematic_sky/{CARD}"
-MODULE = f"{PATH}?v=1.0.0rc1"
+MODULE = f"{PATH}?v=1.0.0"
 
 
 async def async_setup(hass, config):
     await hass.http.async_register_static_paths([
-        StaticPathConfig(PATH, str(Path(__file__).parent / "www" / CARD), False)
+        StaticPathConfig(PATH, str(Path(__file__).parent / "www" / CARD), False),
+        StaticPathConfig("/cinematic_sky/sky", str(Path(__file__).parent / "www" / "sky"), False),
     ])
     return True
 

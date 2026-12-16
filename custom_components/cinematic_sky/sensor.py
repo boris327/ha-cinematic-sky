@@ -102,7 +102,7 @@ class SkySensor(SensorEntity):
             unit = entity.attributes.get("unit_of_measurement")
             if key == "rain_rate":
                 return value * 25.4 if unit == "in/h" else value if unit == "mm/h" else None
-            if key == "temperature_entity" and unit == "Â°F":
+            if key == "temperature_entity" and unit == "°F":
                 return (value - 32) / 1.8
             return to_kmh(value, unit) if key == "wind_entity" else value
 
@@ -118,7 +118,7 @@ class SkySensor(SensorEntity):
                     continue
                 if key in ("wind_speed", "wind_gust_speed"):
                     value = to_kmh(value, attrs.get("wind_speed_unit"))
-                if key == "temperature" and attrs.get("temperature_unit") == "Â°F":
+                if key == "temperature" and attrs.get("temperature_unit") == "°F":
                     value = (value - 32) / 1.8
                 if key == "visibility":
                     value *= {"km": 1000, "mi": 1609.344}.get(attrs.get("visibility_unit"), 1)

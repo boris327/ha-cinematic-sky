@@ -1,10 +1,12 @@
-# Cinematic Sky · 1.0.0 RC1
+# Cinematic Sky · 1.0.0
 
-**Development preview** · The default HACS installation still tracks main. This branch contains a test build. Open demo.html in the extracted folder for a simulation with accelerated transitions.
+## עדכון דרך HACS
 
-## בדיקת הגרסה
+במערכת שכבר מותקנת בה גרסה 0.3.0 פתחו את Cinematic Sky ב־HACS, בצעו Update והפעילו מחדש את Home Assistant בזמן מתאים. רעננו את הדפדפן. אין צורך למחוק את האינטגרציה או ליצור מחדש את הכרטיס. במאגר ללא Release נפרד ייתכן שיופיע מזהה עדכון קצר במקום מספר הגרסה.
 
-הגרסה נמצאת בענף development. להתקנה ידנית בסביבת בדיקה העתיקו את התיקייה custom_components/cinematic_sky במלואה לתיקיית custom_components בהתקנה שלכם. שמרו קודם עותק של התיקייה הקיימת מחוץ ל־custom_components. הפעילו מחדש את Home Assistant ורעננו את הדפדפן. לשחזור החזירו את התיקייה הקודמת והפעילו מחדש. עדכון רגיל דרך HACS עשוי להחזיר את הגרסה מ־main.
+מצב video מופעל כברירת מחדל וכולל ארבע לולאות שמיים מקוריות שנוצרו בקוד, ברזולוציה 1920×1080. סרטוני יום, דמדומים, לילה וגשם פועלים מקומית. העננים, השמש והמשקעים מגיבים לנתוני החיישן. למכשיר חלש אפשר לבחור natural ואיכות battery. תצוגת הניסוי זמינה בקובץ demo.html לאחר חילוץ המאגר המלא.
+
+## הגדרה ואבחון
 
 בהגדרות ← מכשירים ושירותים ← Cinematic Sky ← הגדרה בחרו מיקום, מקור ראשי וגיבוי. אפשר להשאיר את המקורות ריקים. במרחק קטן מ־0.01 מעלות בכל ציר ממיקום הבית, זיהוי אוטומטי מנסה להשתמש ב־weather.ims_weather וב־binary_sensor.ims_is_raining כשישויות אלו קיימות. למיקום אחר בחרו במפורש ישויות רלוונטיות או השאירו את המקורות ריקים לשימוש ב־Open-Meteo. מקור מפורש גובר על זיהוי אוטומטי.
 
@@ -13,7 +15,7 @@
 - בחרו live גם במצב ההדמיה וגם בשעה לחזרה לשידור חי. סימולציית השעה משתמשת באזור הזמן של Home Assistant. הירח מציג מופע מחושב במיקום גרפי קבוע.
 - הפעילו אבחון כדי לראות את המנוע, קצב הפריימים, המקור, סיבת הבחירה וזמן העדכון. מקף מציין נתון חסר. rain_sensor מציין חיישן רטוב. שדה Rain הוא קצב מקומי או אומדן שעתי ממשקעי המודל כשהוא המקור.
 - התוסף מצייר עננים באמצעות WebGL עם גיבוי Canvas. מצב battery מגביל ל־15 פריימים בשנייה. מצב soft מרכך את הצבעים. סרטונים אישיים מוגדרים בכרטיס לפי הדוגמה בהמשך.
-- בדיקות מקומיות כוללות סימולציה ומבחני קוד. התקנת גרסת הפיתוח ב־Home Assistant פעיל טרם אומתה.
+- בדיקות מקומיות כוללות סימולציה ומבחני קוד. התקנת גרסה 1.0 ב־Home Assistant פעיל טרם אומתה.
 
 ## התקנת הגרסה היציבה דרך HACS
 
@@ -75,7 +77,7 @@ lightning: true
 
 ## Optional local footage
 
-Append this block to the card YAML after copying your own seamless MP4 loops into /config/www/sky/. No footage is bundled. Choose clips without a visible sun because the card draws one.
+Append this block to the card YAML after copying your own seamless MP4 loops into /config/www/sky/. Custom files override the four bundled clips. Choose clips without a visible sun because the card draws one.
 
 ```yaml
 videos:
@@ -85,7 +87,7 @@ videos:
   rainy_night: /local/sky/rain-night.mp4
 ```
 
-Priority is condition_phase, condition, then phase (sunrise, day, sunset or night). Local videos loop silently with a 12-second fade. Without playback, Canvas supplies the sky. The sun follows elevation and azimuth on a stylized east-to-west arc. The moon is decorative. Wind and cloud coverage affect the cloud layers. Set lightning to false to suppress storm flashes. Reduced motion freezes the scene.
+Priority is condition_phase, condition, then phase (sunrise, day, sunset or night). Local videos loop silently with a 3-second fade. Without playback, Canvas supplies the sky. The sun follows elevation and azimuth on a stylized east-to-west arc. The moon phase is calculated and its position is illustrative. Wind and cloud coverage affect the cloud layers. Set lightning to false to suppress storm flashes. Reduced motion freezes the scene.
 
 The card attaches to the dashboard view DOM. Custom layouts and frontend updates may affect compatibility. Test on a spare view first. Private repository users should install manually.
 

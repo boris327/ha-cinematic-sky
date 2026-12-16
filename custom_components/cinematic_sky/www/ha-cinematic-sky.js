@@ -166,7 +166,12 @@ class Sky extends HTMLElement {
   this.preview=demo
   const phase=this.goal.elevation < -5?'night':this.goal.elevation<8?(this.goal.azimuth<180?'sunrise':'sunset'):'day'
   const clips=this.cfg.videos||{}
-  this.url=clips[state+'_'+phase]||clips[state]||(!overcast&&clips[phase])||''
+  const clip=phase==='night'?'night':overcast?'rain':phase==='day'?'day':'dusk'
+  const library=this.closest?.('sky-demo')?'custom_components/cinematic_sky/www/sky/':'/cinematic_sky/sky/'
+  this.url=clips[state+'_'+phase]||clips[state]||(!overcast&&clips[phase])||
+   (prefs.style==='video'?library+clip+'.mp4?v=1.0.0':'')
+  this.mirror=east<-.12
+  this.playRate=Math.min(1.5,Math.max(.25,(.3+speed*.017)*rate))
   const previous=this.paused
   this.paused=this.cfg.animations==='off'||(this.cfg.animations!=='always'&&a.animations===false)
   this.flashes=prefs.lightning??true
@@ -177,17 +182,32 @@ class Sky extends HTMLElement {
  }
  get still(){return this.paused||(this.motion.matches&&this.cfg?.animations!=='always')}
  syncVideo(){
-  if(!this.layer||this.url===this.active)return
+  if(!this.layer)return
+  if(this.url===this.active){
+   if(this.video){this.video.playbackRate=this.playRate;this.video.style.transform=this.mirror?'scaleX(-1)':'none'}
+   return
+  }
   this.active=this.url
   const old=this.video
-  if(old){old.style.opacity=0;setTimeout(()=>{old.pause();old.remove()},12000)}
+  if(this.fading){this.fading.pause();this.fading.remove()}
+  clearTimeout(this.retire)
+  this.fading=old
+  if(old){
+   old.style.opacity=0
+   this.retire=setTimeout(()=>{old.pause();old.remove();this.fading=null},3500)
+  }
   this.video=null
-  if(!/^\/local\//.test(this.url))return
+  if(typeof this.url!=='string')return
+  if(!this.url.startsWith('/local/')&&!this.url.startsWith('/cinematic_sky/sky/')&&
+    !(this.closest?.('sky-demo')&&this.url.startsWith('custom_components/cinematic_sky/www/sky/')))return
   const v=this.video=document.createElement('video')
-  v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 12s'
+  v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 3s'
   v.loop=v.muted=v.playsInline=true
-  v.onplaying=()=>{if(this.video===v)v.style.opacity=.76}
+  v.onplaying=()=>{if(this.video===v)v.style.opacity=this.scene==='sunny'?.34:.65}
   v.onerror=()=>v.style.opacity=0
+  v.playbackRate=this.playRate
+  v.defaultPlaybackRate=this.playRate
+  v.style.transform=this.mirror?'scaleX(-1)':'none'
   v.src=this.url
   this.layer.insertBefore(v,this.cloud)
   if(!document.hidden&&!this.still)v.play().catch(()=>{})
@@ -258,6 +278,8 @@ class Sky extends HTMLElement {
   this.motion.removeEventListener('change',this.resume)
   this.hostView.style.isolation=this.prev
   this.layer.querySelectorAll('video').forEach(v=>v.pause())
+  clearTimeout(this.retire)
+  this.fading=null
   this.panel.remove()
   this.gpu?.destroy();this.gpu=null
   this.layer.remove()
@@ -342,11 +364,11 @@ class Sky extends HTMLElement {
   const floor=q.clear_clouds===false||q.density===0?0:.34
   const deck=[p.high,p.mid,p.low].map(n=>Math.max(floor,n))
   const gpu=this.gpu?.draw(W,H,cap,this.offset*(q.depth??1),t,[day,gloom,gold,0],[...deck,0],[sx,1-sy,solar,0])
-  if(this.cloud)this.cloud.hidden=!gpu
+  if(this.cloud){this.cloud.hidden=!gpu;this.cloud.style.opacity=this.video&&!this.video.paused?.65:1}
   if(this.panel){
    this.panel.hidden=!q.diagnostics
    if(q.diagnostics&&(!this.nextReport||t>=this.nextReport||!dt)){this.nextReport=t+.35;this.panel.textContent=[
-    'CINEMATIC SKY   /   '+(gpu?'WebGL':'Canvas')+'   '+(this.still?'paused':this.measured+' fps'),
+    'CINEMATIC SKY   /   '+(gpu?'WebGL':'Canvas')+'   '+(this.still?'paused':this.measured+' fps')+(this.video&&!this.video.paused?' + MP4':''),
     this.scene+'   -   '+this.reason+'   -   '+(q.source||this.cfg.weather_entity),
     'Clouds '+Math.round(p.cover*100)+'%   Wind '+(q.wind_speed??'-')+' km/h   Rain '+(q.rain_rate_mmh==null||this.preview?'-':Number(q.rain_rate_mmh).toFixed(2)+' mm/h'),
     'Updated '+(q.source_updated||'-')+'   Model '+(q.model_condition||'-')
@@ -420,6 +442,7 @@ if(!customElements.get('ha-cinematic-sky')){
  ;(window.customCards??=[]).push({type:'ha-cinematic-sky',name:'Cinematic Sky',description:'Animated sky for this dashboard view'})
 }
 })()
+
 
 
 

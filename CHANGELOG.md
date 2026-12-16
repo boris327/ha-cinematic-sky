@@ -1,5 +1,10 @@
 # Changes
 
+## 1.0.0
+- Bundle four locally rendered Full HD MP4 sky loops with automatic selection, WebGL effects and Canvas fallback.
+- Enable video for upgrades, keep existing dashboard YAML, and show playback in diagnostics.
+- Add checks for video packaging and scene selection.
+
 ## 1.0.0rc1 · development
 - Prefer configured local rain reports and weather sources, with automatic near-home IMS discovery and regional fallback.
 - Render animated layered clouds with WebGL and Canvas fallback, dark precipitation, wind, wet glass, snow, hail, lunar phases and configurable lighting.

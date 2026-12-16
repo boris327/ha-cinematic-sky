@@ -1,6 +1,6 @@
 """Settings shared by the config flow and the renderer."""
 CHOICES = {
-    "style": ["natural", "soft", "video"],
+    "style": ["video", "natural", "soft"],
     "quality": ["auto", "low", "medium", "high", "battery"],
     "preview": ["live", "sunny", "partlycloudy", "cloudy", "rainy", "pouring",
                 "lightning-rainy", "fog", "windy", "snowy", "hail", "clear-night"],
@@ -21,3 +21,4 @@ ENTITIES = {"primary": "weather", "backup": "weather", "rain_entity": "binary_se
             "temperature_entity": "sensor"}
 DEFAULTS = {**{k:v[0] for k,v in CHOICES.items()}, **{k:v[3] for k,v in SLIDERS.items()},
             **{k:k != "diagnostics" for k in FLAGS}, "auto_local": True}
+

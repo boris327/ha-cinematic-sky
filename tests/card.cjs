@@ -61,3 +61,11 @@ override.hass={states:{'sensor.cinematic_sky':{state:'sunny',attributes:{cloud_c
 assert.ok(override.goal.rain>0)
 assert.equal(override.goal.cover,1)
 
+const video=new Card()
+video.setConfig({sky_entity:'sensor.example'})
+for(const [state,elevation,clip] of [['rainy',45,'rain'],['sunny',41,'day'],['partlycloudy',2,'dusk'],['clear-night',-15,'night']]){
+ video.hass={states:{'sensor.example':{state,attributes:{style:'video',elevation}}}}
+ assert.equal(video.url,'/cinematic_sky/sky/'+clip+'.mp4?v=1.0.0')
+}
+video.setConfig({style:'natural',sky_entity:'sensor.example'})
+assert.equal(video.url,'')
