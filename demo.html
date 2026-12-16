@@ -1,0 +1,28 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cinematic Sky</title>
+<style>
+body{margin:0;font:16px system-ui;color:white;background:#172337}sky-demo{display:block;min-height:100vh}
+main{padding:6vw}h1{font-size:clamp(36px,6vw,90px);font-weight:300;margin:12px 0}small{letter-spacing:4px}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px;width:fit-content;background:#08193477;backdrop-filter:blur(16px);border-radius:25px}
+button{cursor:pointer;font:inherit;background:none;color:white;border:0;border-radius:18px;padding:9px 16px}button[aria-pressed=true]{background:white;color:#123}
+</style>
+<sky-demo><main><small>CINEMATIC SKY</small><h1></h1><nav></nav></main></sky-demo>
+<script src="dist/ha-cinematic-sky.js"></script>
+<script>
+const sky=document.createElement('ha-cinematic-sky')
+sky.setConfig({weather_entity:'weather.demo'})
+document.querySelector('sky-demo').append(sky)
+for(const [name,state,elevation,azimuth] of [
+ ['זריחה','sunny',3,88],['יום בהיר','sunny',54,155],['עננים','partlycloudy',35,208],
+ ['גשם','rainy',25,190],['סופה','lightning-rainy',12,250],['שלג','snowy',15,165],
+ ['שקיעה','partlycloudy',2,262],['לילה','clear-night',-25,310]]){
+ const btn=document.createElement('button')
+ btn.textContent=name
+ btn.onclick=()=>{
+  document.querySelector('h1').textContent=name
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
+  sky.hass={states:{'weather.demo':{state,attributes:{wind_speed:14}},'sun.sun':{attributes:{elevation,azimuth}}}}
+ }
+ document.querySelector('nav').append(btn)
+ if(name==='שקיעה')btn.click()
+}
+</script></html>
