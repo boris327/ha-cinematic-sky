@@ -62,7 +62,7 @@
       },
       "results": {
         "title": "בחירת תוצאה",
-        "description": "בחרו תוצאה ואשרו את הסמן במפה בשלב הבא. התאמה חלקית אינה מאשרת את מספר הבית. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "description": "בחרו תוצאה ולחצו על שליחה כדי לשמור את המיקום ולסיים. תוצאת רחוב או אזור היא משוערת. אם נדרש דיוק ידני, בחרו באפשרות המפה. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
         "data": {
           "choice": "תוצאות החיפוש"
         }
@@ -139,7 +139,7 @@
       },
       "results": {
         "title": "בחירת תוצאה",
-        "description": "בחרו תוצאה ואשרו את הסמן במפה בשלב הבא. התאמה חלקית אינה מאשרת את מספר הבית. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "description": "בחרו תוצאה ולחצו על שליחה כדי לשמור את המיקום ולסיים. תוצאת רחוב או אזור היא משוערת. אם נדרש דיוק ידני, בחרו באפשרות המפה. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
         "data": {
           "choice": "תוצאות החיפוש"
         }

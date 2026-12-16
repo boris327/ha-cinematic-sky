@@ -77,10 +77,13 @@ class AddressSteps:
             choice = user_input["choice"]
             if choice == "again":
                 return await self.async_step_address()
-            if choice != "manual":
-                self._sky_values["location"] = dict(self._sky_results[int(choice)][3])
+            if choice == "manual":
+                return await self.async_step_settings()
+            # The result form is the confirmation. Do not reopen LocationSelector.
+            point = dict(self._sky_results[int(choice)][3])
+            data = {**DEFAULTS, **self._sky_values, "location": point}
             self._sky_results = []
-            return await self.async_step_settings()
+            return self.async_create_entry(title=self._entry_title, data=data)
         he = self._sky_hebrew or self.hass.config.language == "he"
         kinds = {"house":"מספר בית", "street":"רחוב בלבד", "area":"התאמה חלקית"} if he else {
             "house":"House number", "street":"Street only", "area":"Partial match"}

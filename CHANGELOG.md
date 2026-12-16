@@ -1,5 +1,8 @@
 # Changes
 
+## 1.1.1
+- Save the selected address directly on Submit during setup and editing. Open the map only on explicit request.
+
 ## 1.1.0
 - Add Hebrew and English address search, optional Israeli filtering, house and street fallback, ten results and map confirmation for new and existing installations.
 

@@ -62,7 +62,7 @@
       },
       "results": {
         "title": "Select a result",
-        "description": "Select a result, then confirm its pin on the map. Partial matches do not confirm a house number. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "description": "Select a result and press Submit to save the location and finish. Street and area matches are approximate. Choose Pick on map only for manual positioning. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
         "data": {
           "choice": "Search results"
         }
@@ -139,7 +139,7 @@
       },
       "results": {
         "title": "Select a result",
-        "description": "Select a result, then confirm its pin on the map. Partial matches do not confirm a house number. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
+        "description": "Select a result and press Submit to save the location and finish. Street and area matches are approximate. Choose Pick on map only for manual positioning. [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)",
         "data": {
           "choice": "Search results"
         }
